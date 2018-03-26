@@ -1,4 +1,3 @@
-# Hey, Jetson!
 ## Automatic Speech Recognition Inference
 ### By Brice Walker
 

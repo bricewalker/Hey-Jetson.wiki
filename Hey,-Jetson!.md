@@ -5,6 +5,8 @@
 
 [View full notebook on nbviewer](https://nbviewer.jupyter.org/github/bricewalker/Hey-Jetson/blob/master/Speech.ipynb)
 
+![audio](app/static/images/raw.png)
+
 This project builds a scalable speech recognition platform in Keras/Tensorflow for inference on the Nvidia Jetson Embedded Computing Platform for AI at the Edge. This is a real world application of automatic speech recognition that was inspired by my career in mental health. This project begins a journey towards building a platform for real time therapeutic intervention inference and feedback. The ultimate intent is to build a tool that can give therapists real time feedback on the efficacy of their interventions, but this has many applications in mobile, robotics, or other areas where cloud based deep learning is not desirable.
 
 The final production model consists of a layer of a deep neural network with 1 layer of convolutional neurons, 2 layers of bidirectional recurrent neurons (GRU cells), and a layer of time distributed dense neurons. This model makes use of a CTC loss function, the Adam optimizer, batch normalization, and bidirectional layers. The model was trained on an Nvidia GTX1070(8G) GPU for 30 epochs for a total training time of roughly 24 hours. The overall cosine similarity of the model's predictions with the ground truth transcriptions in both the test and validation set is about 74%, while the overall word error rate is around 18%.
@@ -85,11 +87,13 @@ Windows: ```venv\Scripts\activate.bat```
 
 Then you can run: ```pip install -r jetson_requirements.txt``` to install all required libraries into the virtual environment. You may need to install some libraries using apt-get with a command like this: ```sudo apt-get install python3-<libraryname>```
 
-> Note: You will need to build TensorFlow from source on the TX2. Optionally, you can run ```pip install tensorflow-1.5.0-cp35-cp35m-linux_aarch64.whl``` to install the included wheel file that was prebuilt with TensorFlow 1.5.
+> Note: You will need to build TensorFlow from source on the TX2.
 
 ##### Builidng TensorFlow From Source
 
 To build TensorFlow from source, follow the instructions from [JetsonHacks](https://github.com/jetsonhacks/installTensorFlowTX2).
+
+You may be able to install TensorFlow from a wheel file provided by [Jason at Nvidia](https://github.com/JasonAtNvidia/JetsonTFBuild).
 
 Now export the path as an environment variable:
 
@@ -100,6 +104,9 @@ Windows: ```set FLASK_APP=inference.py```
 Finally, initialize the web app with: ```flask run```
 
 Now you can access the inference engine in your browser at [http://127.0.0.1:5000](http://127.0.0.1:5000) or [http://localhost:5000](http://localhost:5000).
+
+#### Publishing the Web App
+The Flask server is not recomended for deployment in production. It is recommended to use a more robust server like [gunicorn](http://gunicorn.org/). You can then create a reverse proxy like [NGINX](https://www.nginx.com/) to publish your local web server to the internet. You can use a program like [Supervisor](http://supervisord.org/) to automate this process.
 
 <a id='intro'></a>
 ## Introduction
@@ -144,6 +151,7 @@ This project explores the following methods of feature extraction for acoustic m
 This method uses the raw wave forms of the audio files and is a 1D vector of the amplitude where X = [x1, x2, x3...].
 
 ### Spectrograms 
+<br>
 This transforms the raw audio wave forms into a 2D tensor where the first dimension corresponds to time (the horizontal axis), and the second dimension corresponds to frequency (the verticle axis) rather than amplitude. We lose a little bit of information in this conversion process as we take the log of the power of FFT. This can be written as log |FFT(X)|^2.
 
 ### MFCC's

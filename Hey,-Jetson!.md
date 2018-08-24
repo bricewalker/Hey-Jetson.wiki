@@ -1,8 +1,6 @@
 ## Automatic Speech Recognition Inference
 ### By Brice Walker
 
-[Check out the inference engine at heyjetson.com](https://heyjetson.com)
-
 [View full notebook on nbviewer](https://nbviewer.jupyter.org/github/bricewalker/Hey-Jetson/blob/master/Speech.ipynb)
 
 This project builds a scalable speech recognition platform in Keras/Tensorflow for inference on the Nvidia Jetson Embedded Computing Platform for AI at the Edge. This real-world application of automatic speech recognition was inspired by my career in mental health. This project begins a journey towards building a platform for real time therapeutic intervention inference and feedback. The ultimate intent is to build a tool that can give therapists real time feedback on the efficacy of their interventions, but this has many applications in mobile, robotics, or other areas where cloud based deep learning is not desirable.
@@ -189,7 +187,7 @@ The overall cosine similarity of the model's predictions with the ground truth t
 
 <a id='inference'></a>
 ## Inference
-Finally, I demonstrate exporting the model for quick local inference on mobile platforms like the Nvidia Jetson with a flask web app, which you can demo at [heyjetson.com](https://heyjetson.com) that can serve real time predictions on the datasets.
+Finally, I demonstrate exporting the model for quick local inference on mobile platforms like the Nvidia Jetson with a flask web app, that can serve real time predictions on the data sets.
 
 <a id='conclusion'></a>
 ## Conclusion
